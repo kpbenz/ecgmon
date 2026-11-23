@@ -6,7 +6,7 @@
  * aVR, aVL, aVF) are computed from them while drawing, so switching the
  * lead set is instant and works on frozen data too.
  *
- * Small text uses the crisp 5x7 bitmap font; text at scale >= 3 uses
+ * Small text uses the crisp 5x7 bitmap font; text at scale >= 2 uses
  * antialiased signed-distance-field glyphs (DejaVu Sans Mono Bold) laid
  * out on the same 6s x 7s grid, so both fonts share all layout code.
  *

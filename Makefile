@@ -20,7 +20,7 @@ OBJS    := $(SRCS:src/%.c=build/%.o)
 
 UNAME   := $(shell uname -s)
 CFLAGS  ?= -O2 -g
-CFLAGS  += -std=gnu11 -Wall -Wextra -Wno-unused-parameter -MMD -MP
+CFLAGS  += -std=gnu11 -Wall -Wextra -MMD -MP
 LDLIBS  := -lm
 
 ifeq ($(CROSS),1)
