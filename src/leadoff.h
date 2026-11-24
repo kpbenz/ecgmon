@@ -14,8 +14,8 @@ typedef struct leadoff leadoff_t;
 
 /* pins[2*c] = LO+ GPIO and pins[2*c+1] = LO- GPIO of channel c, for
  * c < nch.  A pin < 0 disables that input.  NULL if mapping fails. */
-leadoff_t *leadoff_open(const int *pins, int nch);
-uint32_t   leadoff_read(leadoff_t *lo);     /* LO_PLUS_CH/LO_MINUS_CH bits */
-void       leadoff_close(leadoff_t *lo);
+leadoff_t* leadoff_open(const int *pins, int nch);
+uint32_t leadoff_read(leadoff_t *lo); /* LO_PLUS_CH/LO_MINUS_CH bits */
+void leadoff_close(leadoff_t *lo);
 
 #endif

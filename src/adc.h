@@ -15,17 +15,18 @@
 
 typedef struct adc adc_t;
 
-struct adc {
+struct adc
+{
     const char *name;
-    int         nch;
+    int nch;
     /* Read one sample per channel into volts[0..nch-1]. 0 = OK. */
-    int  (*read)(adc_t *a, float *volts);
+    int (*read)(adc_t *a, float *volts);
     void (*close)(adc_t *a);
     void *priv;
 };
 
-adc_t *adc_open_mcp3008(const char *dev, const int *channels, int nch, float vref);
-adc_t *adc_open_ads1115(const char *dev, int addr, const int *channels, int nch, int fs);
-adc_t *adc_open_sim(int fs, float board_gain, int nch);
+adc_t* adc_open_mcp3008(const char *dev, const int *channels, int nch, float vref);
+adc_t* adc_open_ads1115(const char *dev, int addr, const int *channels, int nch, int fs);
+adc_t* adc_open_sim(int fs, float board_gain, int nch);
 
 #endif

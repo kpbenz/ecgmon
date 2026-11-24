@@ -22,47 +22,52 @@
 #define LO_PLUS   LO_PLUS_CH(0)
 #define LO_MINUS  LO_MINUS_CH(0)
 
-typedef struct {
-    float    volts[ECG_MAX_CH];  /* voltage at each ADC input            */
-    uint32_t flags;              /* LO_*_CH bits                         */
+typedef struct
+{
+    float volts[ECG_MAX_CH]; /* voltage at each ADC input            */
+    uint32_t flags; /* LO_*_CH bits                         */
 } ecg_sample_t;
 
-typedef struct {
-    ecg_sample_t     buf[SPSC_CAPACITY];
-    _Atomic uint32_t head;               /* written by producer  */
-    _Atomic uint32_t tail;               /* written by consumer  */
-    _Atomic uint32_t dropped;
+typedef struct
+{
+    ecg_sample_t buf[SPSC_CAPACITY];_Atomic
+    uint32_t head; /* written by producer  */
+    _Atomic
+    uint32_t tail; /* written by consumer  */
+    _Atomic
+    uint32_t dropped;
 } spsc_ring_t;
 
 static inline void spsc_init(spsc_ring_t *r)
 {
-    atomic_store(&r->head, 0);
-    atomic_store(&r->tail, 0);
-    atomic_store(&r->dropped, 0);
+  atomic_store (&r->head, 0);
+  atomic_store (&r->tail, 0);
+  atomic_store (&r->dropped, 0);
 }
 
 static inline int spsc_push(spsc_ring_t *r, const ecg_sample_t *s)
 {
-    uint32_t h = atomic_load_explicit(&r->head, memory_order_relaxed);
-    uint32_t t = atomic_load_explicit(&r->tail, memory_order_acquire);
-    if (h - t >= SPSC_CAPACITY) {
-        atomic_fetch_add_explicit(&r->dropped, 1, memory_order_relaxed);
-        return 0;
-    }
-    r->buf[h & (SPSC_CAPACITY - 1)] = *s;
-    atomic_store_explicit(&r->head, h + 1, memory_order_release);
-    return 1;
+  uint32_t h = atomic_load_explicit (&r->head, memory_order_relaxed);
+  uint32_t t = atomic_load_explicit (&r->tail, memory_order_acquire);
+  if (h - t >= SPSC_CAPACITY)
+  {
+    atomic_fetch_add_explicit (&r->dropped, 1, memory_order_relaxed);
+    return 0;
+  }
+  r->buf[h & (SPSC_CAPACITY - 1)] = *s;
+  atomic_store_explicit (&r->head, h + 1, memory_order_release);
+  return 1;
 }
 
 static inline int spsc_pop(spsc_ring_t *r, ecg_sample_t *s)
 {
-    uint32_t t = atomic_load_explicit(&r->tail, memory_order_relaxed);
-    uint32_t h = atomic_load_explicit(&r->head, memory_order_acquire);
-    if (t == h)
-        return 0;
-    *s = r->buf[t & (SPSC_CAPACITY - 1)];
-    atomic_store_explicit(&r->tail, t + 1, memory_order_release);
-    return 1;
+  uint32_t t = atomic_load_explicit (&r->tail, memory_order_relaxed);
+  uint32_t h = atomic_load_explicit (&r->head, memory_order_acquire);
+  if (t == h)
+    return 0;
+  *s = r->buf[t & (SPSC_CAPACITY - 1)];
+  atomic_store_explicit (&r->tail, t + 1, memory_order_release);
+  return 1;
 }
 
 #endif
