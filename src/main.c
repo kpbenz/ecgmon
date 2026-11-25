@@ -5,7 +5,7 @@
  * front end), one board per lead:
  *     board A: Lead I  = LA - RA  -> ADC ch0, LO+/LO- on GPIO23/24
  *     board B: Lead II = LL - RA  -> ADC ch1, LO+/LO- on GPIO5/6
- * through a small ADC (MCP3008 on SPI0 by default, or ADS1115 on I2C1).
+ * through a small ADC (MCP3008 on SPI0).
  * Lead III and aVR/aVL/aVF are derived from I and II.
  *
  * Threads:
@@ -60,11 +60,9 @@ static void usage(const char *prog)
 {
   printf ("ecgmon %s - ECG monitor for QNX 8 / Raspberry Pi 4 + AD8232\n"
           "usage: %s [options]\n"
-          "  -a adc      mcp3008 | ads1115 | sim          (default mcp3008)\n"
-          "  -d path     ADC device  (default /dev/io-spi/spi0/dev0, ads1115: /dev/i2c1)\n"
+          "  -a adc      mcp3008 | sim          (default mcp3008)\n"
           "  -N n        leads measured: 1 (I) or 2 (I + II)   (default 2)\n"
           "  -c a[,b]    ADC channels for Lead I[,II] board OUTPUTs (default 0,1)\n"
-          "  -A addr     ADS1115 I2C address (default 0x48)\n"
           "  -V volts    MCP3008 Vref (default 3.3)\n"
           "  -r hz       sample rate (default 250)\n"
           "  -p prio     SCHED_FIFO priority of the sampling thread (default 50, 0=off)\n"
@@ -98,20 +96,17 @@ static int parse_args(int argc, char **argv, ecg_config_t *c)
         )
           { .adc = ADC_MCP3008, .adc_dev = NULL, .nch = 2, .adc_ch =
             { 0, 1 },
-            .i2c_addr = 0x48, .vref = 3.3f, .fs = 250, .acq_prio = 50, .lo_gpio =
-              { 23, 24, 5, 6 },
+            .vref = 3.3f, .fs = 250, .acq_prio = 50, .lo_gpio = { 23, 24, 5, 6 },
             .board_gain = 1100.0f, .hp_hz = 0.5f, .lp_hz = 40.0f, .notch_hz = 50.0f, .display = NULL, .width = 0, .height = 0,
             .fps = 30, .zorder = 10, .view = VIEW_SCROLL, .speed_mm_s = 25.0f, .gain_mm_mv = 0.0f, .leadset = 2, };
   int opt;
-  while ((opt = getopt (argc, argv, "a:d:N:c:A:V:r:p:l:I:g:H:L:n:D:W:F:z:m:s:G:S:o:x:t:vh")) != -1)
+  while ((opt = getopt (argc, argv, "a:d:N:c:V:r:p:l:I:g:H:L:n:D:W:F:z:m:s:G:S:o:x:t:vh")) != -1)
   {
     switch (opt)
     {
       case 'a':
         if (!strcmp (optarg, "mcp3008"))
           c->adc = ADC_MCP3008;
-        else if (!strcmp (optarg, "ads1115"))
-          c->adc = ADC_ADS1115;
         else if (!strcmp (optarg, "sim"))
           c->adc = ADC_SIM;
         else
@@ -136,9 +131,6 @@ static int parse_args(int argc, char **argv, ecg_config_t *c)
           }
           break;
         }
-      case 'A':
-        c->i2c_addr = (int) strtol (optarg, NULL, 0);
-        break;
       case 'V':
         c->vref = strtof (optarg, NULL);
         break;
@@ -252,7 +244,7 @@ static int parse_args(int argc, char **argv, ecg_config_t *c)
     return -1;
   }
   if (!c->adc_dev)
-    c->adc_dev = (c->adc == ADC_ADS1115) ? "/dev/i2c1" : "/dev/io-spi/spi0/dev0";
+    c->adc_dev = "/dev/io-spi/spi0/dev0";
   return 0;
 }
 
@@ -295,9 +287,6 @@ int main(int argc, char **argv)
   {
     case ADC_MCP3008:
       adc = adc_open_mcp3008 (cfg.adc_dev, cfg.adc_ch, cfg.nch, cfg.vref);
-      break;
-    case ADC_ADS1115:
-      adc = adc_open_ads1115 (cfg.adc_dev, cfg.i2c_addr, cfg.adc_ch, cfg.nch, cfg.fs);
       break;
     case ADC_SIM:
       adc = adc_open_sim (cfg.fs, cfg.board_gain, cfg.nch);

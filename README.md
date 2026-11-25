@@ -37,8 +37,7 @@ everything as **live scrolling plots**:
 
 | ADC | Interface | Two leads? | Notes |
 |---|---|---|---|
-| **MCP3008** (default) | SPI0 | Yes. Both leads are sampled within ~0.1 ms | 10-bit, 8 channels, about $5, DIP-16. Recommended. |
-| ADS1115 module | I2C1 | Usable at `-r 250` or less | 16-bit, but it has one converter shared between inputs, so the two leads are sampled ~1.2 ms apart |
+| MCP3008 | SPI0 | Yes. Both leads are sampled within ~0.1 ms | 10-bit, 8 channels, about $5, DIP-16. Recommended. |
 
 Leads III, aVR, aVL and aVF are differences of I and II. They are only right if
 both leads are sampled at the same instant and with the same gain. That is why the
@@ -57,12 +56,18 @@ one board** may touch the body. Two of them would fight each other.
 
 ### Recommended: RA, LA, LL + a separate RL reference (4 electrodes)
 
-| Electrode | Placement (torso / Mason-Likar) | Board A, Lead I | Board B, Lead II |
+| Electrode on the body | Placement (torso / Mason-Likar) | Board A pad (Lead I) | Board B pad (Lead II) |
 |---|---|---|---|
-| **RA** | below the right collarbone | `RA` (−IN) | `RA` (−IN), **jumpered to board A's RA** |
-| **LA** | below the left collarbone | `LA` (+IN) | – |
-| **LL** | lower left abdomen, near the hip | – | `LA` (+IN) |
-| **RL** (reference) | lower right abdomen | `RL` (drive) | **not connected** |
+| **RA** right arm | below the right collarbone | `RA` (−IN) | `RA` (−IN), **jumpered to board A's RA** |
+| **LA** left arm | below the left collarbone | `LA` (+IN) | – |
+| **LL** left leg | lower left abdomen, near the hip | – | pad marked `LA` (+IN) |
+| **RL** right leg, reference | lower right abdomen | `RL` (drive) | **not connected** |
+
+The board columns use the pad names **as printed on the AD8232 boards**, and every
+board is labelled for Lead I (`RA`, `LA`, `RL`). Board B measures Lead II, so the
+left-leg electrode goes to its pad marked `LA`. That pad is simply the
+amplifier's +IN input. The silkscreen stays the same; only what's connected to it
+changes.
 
 This is the standard arrangement for limb leads, and all three measured potentials
 stay clean.
@@ -72,11 +77,14 @@ stay clean.
 Without a fourth electrode, board A's `RL` drive has to go onto the **LL** electrode,
 which board B also reads as its +IN:
 
-| Electrode | Board A, Lead I | Board B, Lead II |
+| Electrode on the body | Board A pad (Lead I) | Board B pad (Lead II) |
 |---|---|---|
-| **RA** | `RA` (−IN) | `RA` (−IN), jumpered to board A's RA |
-| **LA** | `LA` (+IN) | – |
-| **LL** | `RL` (drive) | `LA` (+IN) |
+| **RA** right arm | `RA` (−IN) | `RA` (−IN), jumpered to board A's RA |
+| **LA** left arm | `LA` (+IN) | – |
+| **LL** left leg | pad marked `RL` (drive output) | pad marked `LA` (+IN) |
+
+The left-leg electrode is wired to two pads here: board A's pad marked `RL`, and
+board B's pad marked `LA`.
 
 This works, and Lead I is unaffected. The drive current flowing through the LL
 electrode's skin contact adds noise and baseline drift to Lead II, and so to III,
@@ -89,8 +97,8 @@ Most AD8232 breakout boards, including the SparkFun-pattern ones, bring `RA`, `L
 and `RL` out to solder pads next to the 3.5 mm jack, wired in parallel with the jack.
 
 * Run a short wire from board B's `RA` pad to board A's `RA` pad.
-* Connect the LL electrode to board B's `LA` pad. You can cut a lead off the second
-  kit's cable for this.
+* Connect the LL (left leg) electrode to board B's pad marked `LA` (its +IN input).
+  You can cut a lead off the second kit's cable for this.
 * Leave board B's `RL` pad unconnected.
 
 If your boards have no pads, use a 3.5 mm TRS breakout on board B. Check which jack
@@ -123,10 +131,6 @@ and it is also the ADC reference.
 
 Fit a 100 nF capacitor across the MCP3008's VDD and GND, right at the chip. Keep
 the two `OUTPUT` wires short and away from the SPI clock line.
-
-**ADS1115 instead:** VDD → 3.3 V, GND → GND, SCL → GPIO3 (pin 5), SDA → GPIO2
-(pin 3), ADDR → GND (address 0x48), A0 → board A `OUTPUT`, A1 → board B `OUTPUT`.
-The LO and SDN wiring stays the same as above.
 
 Sit still and relaxed while recording, because muscle activity swamps the ECG.
 
@@ -161,10 +165,10 @@ make demo            # 10 s headless run -> demo.ppm
 ## 5. Set up pins and drivers, then run (on the Pi, as root)
 
 ```sh
-./scripts/setup-ecg-io.sh mcp3008     # or: ads1115
-./ecgmon                              # Leads I+II from MCP3008 CH0/CH1, 250 Hz
-./ecgmon -S 6                         # start in six-lead view
-./ecgmon -N 1                         # single board: Lead I only (v1 behaviour)
+./scripts/setup-ecg-io.sh
+./ecgmon                    # Leads I+II from MCP3008 CH0/CH1, 250 Hz
+./ecgmon -S 6               # start in six-lead view
+./ecgmon -N 1               # single board: Lead I only (v1 behaviour)
 ```
 
 The setup script uses the BSP utilities `gpio-bcm2711`, `spi-bcm2711` and
@@ -179,7 +183,7 @@ without root, use `-l none -p 0`.
 ### Options
 
 ```
--a mcp3008|ads1115|sim   ADC                     -r hz      sample rate (250)
+-a mcp3008|sim           ADC                     -r hz      sample rate (250)
 -N 1|2                   leads measured (2)      -c a,b     ADC channels for I,II (0,1)
 -l a+,a-,b+,b- | none    LO GPIOs (23,24,5,6)    -I list    invert leads, e.g. -I 1
 -g gain                  AD8232 board gain (1100)
@@ -277,7 +281,6 @@ src/main.c              options, UI loop, key handling, CSV
 src/acq.[ch]            real-time sampling thread
 src/spsc.h              lock-free sample ring, lead-off flag bits
 src/adc_mcp3008.c       MCP3008 via io-spi devctl (one frame per lead)
-src/adc_ads1115.c       ADS1115 via hw/i2c.h devctl (continuous / single-shot)
 src/adc_sim.c           synthetic two-lead ECG
 src/leadoff_bcm2711.c   LO+/LO- of both boards via BCM2711 GPLEV registers
 src/leads.h             lead definitions and derived-lead formulas

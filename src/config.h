@@ -15,7 +15,7 @@
 
 typedef enum
 {
-  ADC_MCP3008 = 0, ADC_ADS1115, ADC_SIM
+  ADC_MCP3008 = 0, ADC_SIM
 } adc_kind_t;
 typedef enum
 {
@@ -29,7 +29,7 @@ typedef struct
     const char *adc_dev; /* /dev/io-spi/spi0/dev0 or /dev/i2c1   */
     int nch; /* 1 = Lead I, 2 = Leads I + II         */
     int adc_ch[ECG_MAX_CH]; /* ADC input per lead (0,1)         */
-    int i2c_addr; /* ADS1115 7-bit address (0x48)         */
+
     float vref; /* MCP3008 reference voltage (3.3 V)    */
     int fs; /* sample rate in Hz                    */
     int acq_prio; /* SCHED_FIFO priority of sampler       */

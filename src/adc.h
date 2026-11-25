@@ -5,7 +5,6 @@
  * near Vs/2).  The Raspberry Pi 4 has no ADC, so one of these is used:
  *
  *   mcp3008  - Microchip MCP3008, 10-bit, 8 ch, SPI0 via io-spi (default)
- *   ads1115  - TI ADS1115, 16-bit, 4 ch, I2C1 via i2c-bcm2711
  *   sim      - synthetic two-lead ECG, no hardware needed
  *
  * One read() returns one sample for every configured channel.
@@ -26,7 +25,6 @@ struct adc
 };
 
 adc_t* adc_open_mcp3008(const char *dev, const int *channels, int nch, float vref);
-adc_t* adc_open_ads1115(const char *dev, int addr, const int *channels, int nch, int fs);
 adc_t* adc_open_sim(int fs, float board_gain, int nch);
 
 #endif

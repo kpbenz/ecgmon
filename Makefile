@@ -15,7 +15,7 @@
 TARGET  := ecgmon
 SRCS    := src/main.c src/acq.c src/dsp.c src/render.c src/display.c \
            src/display_screen.c src/display_sdl.c \
-           src/adc_mcp3008.c src/adc_ads1115.c src/adc_sim.c src/leadoff_bcm2711.c
+           src/adc_mcp3008.c src/adc_sim.c src/leadoff_bcm2711.c
 OBJS    := $(SRCS:src/%.c=build/%.o)
 
 UNAME   := $(shell uname -s)
@@ -95,7 +95,7 @@ deploy: $(TARGET)
 check-qnx: | build
 	cc -std=gnu11 -Wall -Wextra -Wno-unused-parameter -fsyntax-only \
 	   -D__QNX__ -D_GNU_SOURCE -DHAVE_SCREEN -Itest/qnx_stubs \
-	   src/adc_mcp3008.c src/adc_ads1115.c src/leadoff_bcm2711.c src/display_screen.c src/acq.c
+	   src/adc_mcp3008.c src/leadoff_bcm2711.c src/display_screen.c src/acq.c
 	@echo "QNX-only sources compile against the API stubs"
 
 clean:
