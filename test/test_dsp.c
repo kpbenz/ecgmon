@@ -5,6 +5,22 @@
  * Checks, for 1 and 2 channels: beat count over 60 s, heart rate,
  * filtered amplitude, recovery from a 2 s electrode-off on one or both
  * leads, and that each reported beat index sits on the R peak.
+ *
+ * ________________________________________________________________________________________________
+ * Copyright (C) 2026 Karsten Benz <karsten@benz-engineering.co.nz>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #include <math.h>
 #include <stdio.h>
@@ -86,7 +102,8 @@ static int run(const tcase_t *t)
 
 int main(void)
 {
-    static const tcase_t cases[] = {
+  static const tcase_t cases[] =
+    {
         /* fs  ch notch lo_at     lo_bits               inv  beats */
         { 250, 1, 50, 0,        0,                    0,   66, 78 },
         { 250, 2, 50, 0,        0,                    0,   66, 78 },

@@ -8,6 +8,22 @@
  *     gpio-bcm2711 set 23,24,5,6 ip pu
  * so this file only needs a read-only, uncached mapping.
  * Requires root (or the mem_phys ability).
+ *
+ * ________________________________________________________________________________________________
+ * Copyright (C) 2026 Karsten Benz <karsten@benz-engineering.co.nz>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -51,9 +67,7 @@ leadoff_t* leadoff_open(const int *pins, int nch)
   void *p = mmap_device_memory (NULL, BCM2711_GPIO_SIZE, PROT_READ | PROT_NOCACHE, 0, BCM2711_GPIO_BASE);
   if (p == MAP_FAILED)
   {
-    fprintf (stderr, "leadoff: mmap_device_memory(GPIO): %s "
-             "(run as root, or use -l none)\n",
-             strerror (errno));
+    fprintf (stderr, "leadoff: mmap_device_memory(GPIO): %s (run as root, or use -l none)\n", strerror (errno));
     return NULL ;
   }
   leadoff_t *lo = calloc (1, sizeof(*lo));

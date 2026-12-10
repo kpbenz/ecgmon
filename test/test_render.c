@@ -4,6 +4,22 @@
  *   build/r_6lead.ppm      1920x1080, six limb leads, scroll
  *   build/r_3lead_lo.ppm   800x480, I/II/III, sweep, LL electrode off
  *   build/r_1ch.ppm        1280x720, single channel (v1 layout)
+ *
+ * ________________________________________________________________________________________________
+ * Copyright (C) 2026 Karsten Benz <karsten@benz-engineering.co.nz>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -65,7 +81,8 @@ static void render_scene(const scene_t *sc)
 
 int main(void)
 {
-    static const scene_t scenes[] = {
+  static const scene_t scenes[] =
+    {
         { "build/r_2lead.ppm",    1280,  720, 2, 2, 0,  0,  0, 0,             0 },
         { "build/r_6lead.ppm",    1920, 1080, 2, 6, 0,  0,  0, 0,             0 },
         { "build/r_3lead_lo.ppm",  800,  480, 2, 3, 1, 43, 44, LO_PLUS_CH(1), 1 },

@@ -4,6 +4,22 @@
  * Each AD8232 board has push-pull 3.3 V LO+ and LO- outputs; they go
  * straight to GPIO inputs.  We read the GPIO level registers directly
  * (read-only mapping), cheap enough to do on every sample.
+ *
+ * ________________________________________________________________________________________________
+ * Copyright (C) 2026 Karsten Benz <karsten@benz-engineering.co.nz>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #ifndef ECGMON_LEADOFF_H
 #define ECGMON_LEADOFF_H

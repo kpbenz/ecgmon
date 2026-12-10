@@ -1678,6 +1678,17 @@
 		)
 		(uuid "c5942dc6-72f2-50ab-b90f-b6a3540a576a")
 	)
+	(text "Red"
+		(exclude_from_sim no)
+		(at 18.542 78.232 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "01922d83-67bb-4c79-b95c-444b326eedcc")
+	)
 	(text "3-contact option:\nclose JP1 and omit E4 (RL).\nBoard A RL drive then also\nsits on the LL electrode."
 		(exclude_from_sim no)
 		(at 76.2 124.968 0)
@@ -1689,6 +1700,17 @@
 		)
 		(uuid "200c1601-3cb1-59a1-aad9-a7f55cdf5a5d")
 	)
+	(text "Green"
+		(exclude_from_sim no)
+		(at 19.05 151.638 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "27bf33c3-2856-48fa-a8f4-fc8a23b0382c")
+	)
 	(text "ADC - MCP3008 on SPI0 / CE0"
 		(exclude_from_sim no)
 		(at 231.14 135.382 0)
@@ -1699,6 +1721,17 @@
 			(justify left bottom)
 		)
 		(uuid "35edc6b6-99e4-5da0-9533-b1c7af82402a")
+	)
+	(text "Green"
+		(exclude_from_sim no)
+		(at 18.796 85.852 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "5c5b680e-73a4-4d1a-9b49-922e297bd4e3")
 	)
 	(text "RASPBERRY PI 4 (used pins only)"
 		(exclude_from_sim no)
@@ -1744,6 +1777,17 @@
 			(justify left bottom)
 		)
 		(uuid "8a57ab04-d947-50e3-b93f-1fa54da98c03")
+	)
+	(text "Yellow"
+		(exclude_from_sim no)
+		(at 50.546 93.218 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "cc1011f2-6625-4f2c-8d94-caf10dfdf983")
 	)
 	(text "BOARD A - Lead I  (LA - RA)"
 		(exclude_from_sim no)
@@ -1946,7 +1990,7 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 78.74) (xy 46.99 78.74)
+			(xy 39.37 78.74) (xy 46.99 78.74)
 		)
 		(stroke
 			(width 0)
@@ -2336,7 +2380,7 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 86.36) (xy 144.78 86.36)
+			(xy 39.37 86.36) (xy 144.78 86.36)
 		)
 		(stroke
 			(width 0)
@@ -2386,7 +2430,7 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 93.98) (xy 144.78 93.98)
+			(xy 71.12 93.98) (xy 144.78 93.98)
 		)
 		(stroke
 			(width 0)
@@ -3569,7 +3613,7 @@
 	)
 	(symbol
 		(lib_id "ecgmon:ECG_Electrode")
-		(at 58.42 93.98 0)
+		(at 66.04 93.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3579,7 +3623,7 @@
 		(dnp no)
 		(uuid "66a2f550-0362-5d5a-a37b-c7082d21f874")
 		(property "Reference" "E4"
-			(at 53.848 93.98 0)
+			(at 61.468 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3590,7 +3634,7 @@
 			)
 		)
 		(property "Value" "RL"
-			(at 58.42 93.98 0)
+			(at 66.04 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3600,7 +3644,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 58.42 93.98 0)
+			(at 66.04 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3611,7 +3655,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 58.42 93.98 0)
+			(at 66.04 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3622,7 +3666,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 58.42 93.98 0)
+			(at 66.04 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4230,7 +4274,7 @@
 	)
 	(symbol
 		(lib_id "ecgmon:ECG_Electrode")
-		(at 31.75 78.74 0)
+		(at 34.29 78.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4240,7 +4284,7 @@
 		(dnp no)
 		(uuid "c8edba9c-2648-59b1-91de-1001943a9d7c")
 		(property "Reference" "E1"
-			(at 27.178 78.74 0)
+			(at 29.718 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4251,7 +4295,7 @@
 			)
 		)
 		(property "Value" "RA"
-			(at 31.75 78.74 0)
+			(at 34.29 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4261,7 +4305,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 31.75 78.74 0)
+			(at 34.29 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4272,7 +4316,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 31.75 78.74 0)
+			(at 34.29 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4283,7 +4327,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 31.75 78.74 0)
+			(at 34.29 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4383,7 +4427,7 @@
 	)
 	(symbol
 		(lib_id "ecgmon:ECG_Electrode")
-		(at 31.75 86.36 0)
+		(at 34.29 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4393,7 +4437,7 @@
 		(dnp no)
 		(uuid "eb954bd7-64df-544e-aef8-28c83e189399")
 		(property "Reference" "E2"
-			(at 27.178 86.36 0)
+			(at 29.718 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4404,7 +4448,7 @@
 			)
 		)
 		(property "Value" "LA"
-			(at 31.75 86.36 0)
+			(at 34.29 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4414,7 +4458,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 31.75 86.36 0)
+			(at 34.29 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4425,7 +4469,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 31.75 86.36 0)
+			(at 34.29 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4436,7 +4480,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 31.75 86.36 0)
+			(at 34.29 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

@@ -6,7 +6,7 @@ ECG Heart Rate Sensor Kits** (Analog Devices AD8232 front end). It samples
 left leg (LL), then calculates **Lead III, aVR, aVL and aVF** from them. It shows
 everything as **live scrolling plots**:
 
-* **ECG paper view**: 2, 3 or all 6 limb leads on a 1 mm / 5 mm grid, a 1 mV
+* **ECG 'paper' view**: 2, 3 or all 6 limb leads on a 1 mm / 5 mm grid, a 1 mV
   calibration pulse per row, beat markers, scroll or sweep mode, 12.5/25/50 mm/s
   speed, and 2.5–40 mm/mV gain (or auto-fit)
 * **Raw ADC strip per board**, autoscaled and unfiltered, for checking electrodes,
@@ -26,7 +26,7 @@ everything as **live scrolling plots**:
 
 ---
 
-## 1. Hardware you need
+## 1. Hardware
 
 * **Two AD8232 boards (two kits).** One AD8232 measures one voltage *difference*,
   which is one lead. Lead I (LA − RA) and Lead II (LL − RA) need one board each.
@@ -34,14 +34,15 @@ everything as **live scrolling plots**:
 * **An ADC.** Each board's `OUTPUT` pin is an **analog** voltage (0–3.3 V, centred
   near 1.65 V), and the Pi 4 has no analog inputs. The digital pins (LO+, LO−,
   SDN) go straight to GPIO.
+* **A breadboard for prototyping.** Anything works, the 'keyestudio' XC9042 GPIO
+  Extensionboard makes it particularly to find the right pins.
 
-| ADC | Interface | Two leads? | Notes |
+| ADC | Interface | Leads | Notes |
 |---|---|---|---|
-| MCP3008 | SPI0 | Yes. Both leads are sampled within ~0.1 ms | 10-bit, 8 channels, about $5, DIP-16. Recommended. |
+| MCP3008 | SPI0 | Both leads are sampled within ~0.1 ms | 10-bit, 8 channels, about $5, DIP-16.|
 
 Leads III, aVR, aVL and aVF are differences of I and II. They are only right if
-both leads are sampled at the same instant and with the same gain. That is why the
-MCP3008 is the better choice here.
+both leads are sampled at the same instant and with the same gain.
 
 With no hardware attached you can still run everything using `-a sim`, which
 generates a synthetic two-lead ECG.
@@ -121,7 +122,7 @@ and it is also the ADC reference.
 | Board B `OUTPUT` (Lead II) | MCP3008 CH1 (pin 2) | – |
 | Board A `LO+` / `LO-` | GPIO23 / GPIO24 | 16 / 18 |
 | Board B `LO+` / `LO-` | GPIO5 / GPIO6 | 29 / 31 |
-| Board A and B `SDN` | GPIO25 (driven high), or tie to 3.3 V | 22 |
+| Board A and B `SDN` | tie to 3.3 V | - |
 | MCP3008 VDD (16) + VREF (15) | Pi 3.3 V | 17 |
 | MCP3008 AGND (14) + DGND (9) | Pi GND | 20 |
 | MCP3008 CLK (13) | GPIO11 SCLK | 23 |
@@ -171,8 +172,8 @@ make demo            # 10 s headless run -> demo.ppm
 ./ecgmon -N 1               # single board: Lead I only (v1 behaviour)
 ```
 
-The setup script uses the BSP utilities `gpio-bcm2711`, `spi-bcm2711` and
-`i2c-bcm2711`. If your image doesn't include them, copy them from the Raspberry Pi 4
+The setup script uses the BSP utilities `gpio-bcm2711` and `spi-bcm2711`.
+If your image doesn't include them, copy them from the Raspberry Pi 4
 BSP package (`com.qnx.qnx800.bsp.hw.raspberrypi_bcm2711_rpi4`) in QNX Software
 Center.
 
@@ -294,3 +295,6 @@ config/spi-ecg.conf     io-spi config for the MCP3008
 scripts/setup-ecg-io.sh pin mux + driver start-up
 test/                   DSP and render tests; QNX API stubs for `make check-qnx`
 ```
+## License
+
+This project is licensed under the GNU General Public License v3.0. See the [LICENSE](LICENSE) file for details.

@@ -1,6 +1,6 @@
 /*
  * dsp.c - multi-lead ECG filtering and QRS / heart-rate detection
- *
+ **
  * Monitor chain (per lead, per sample):
  *   volts -> mV at electrodes (/ board gain)
  *         -> 2nd-order Butterworth high-pass (baseline wander, DC offset)
@@ -18,6 +18,22 @@
  * either lead counts, duplicates within the 250 ms refractory period are
  * merged), so heart rate keeps running from one lead while an electrode
  * on the other is off, and a detector only re-learns for its own lead.
+ *
+ * ________________________________________________________________________________________________
+ * Copyright (C) 2026 Karsten Benz <karsten@benz-engineering.co.nz>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #include <math.h>
 #include <stdlib.h>

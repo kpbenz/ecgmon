@@ -1,9 +1,25 @@
 /*
- * display.h - output backends
+ * display.h - output backends]
  *
  *   screen - QNX Screen Graphics Subsystem, CPU-rendered window (native)
  *   sdl    - SDL2 window (QNX Developer Desktop, or Linux for testing)
  *   null   - off-screen buffer only (headless test / snapshot)
+ *
+ * ________________________________________________________________________________________________
+ * Copyright (C) 2026 Karsten Benz <karsten@benz-engineering.co.nz>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #ifndef ECGMON_DISPLAY_H
 #define ECGMON_DISPLAY_H

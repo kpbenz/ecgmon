@@ -1,10 +1,26 @@
 /*
  * display_screen.c - QNX Screen backend (CPU-rendered, double-buffered)
- *
+ **
  * Creates one application window the size of the first display (or the
  * size requested with -W), RGBX8888, SCREEN_USAGE_READ|WRITE so the CPU
  * can draw into it (and read back for antialiased text).  Each frame we draw into the current render buffer and
  * post it; Screen flips at vsync (swap interval 1).
+ *
+ * ________________________________________________________________________________________________
+ * Copyright (C) 2026 Karsten Benz <karsten@benz-engineering.co.nz>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #ifdef HAVE_SCREEN
 

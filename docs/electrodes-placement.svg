@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1000"
+   height="860"
+   viewBox="0 0 1000 860"
+   font-family="DejaVu Sans, Arial, sans-serif"
+   version="1.1"
+   id="svg47"
+   sodipodi:docname="electrodes-placement.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   inkscape:export-filename="electrodes-placement.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview47"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.98139535"
+     inkscape:cx="499.79858"
+     inkscape:cy="430"
+     inkscape:window-width="1920"
+     inkscape:window-height="1052"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g47" />
+  <defs
+     id="defs2">
+    <linearGradient
+       id="legfade"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#ece6dd"
+         stop-opacity="1"
+         id="stop1" />
+      <stop
+         offset="1"
+         stop-color="#ece6dd"
+         stop-opacity="0"
+         id="stop2" />
+    </linearGradient>
+    <path
+       id="arm"
+       d="M 395 190 C 360 195 335 215 325 250 L 292 430 C 288 465 284 485 288 525 L 334 531 C 342 495 346 470 350 440 L 385 295 Z" />
+    <path
+       id="leg"
+       d="M 370 585 L 495 585 L 490 760 L 390 760 Z" />
+  </defs>
+  <rect
+     width="1000"
+     height="860"
+     fill="#ffffff"
+     id="rect2" />
+  <text
+     x="30"
+     y="38"
+     font-size="22px"
+     font-weight="bold"
+     fill="#222222"
+     id="text2">ecgmon:electrodes placement</text>
+  <text
+     x="30"
+     y="60"
+     font-size="14"
+     fill="#555"
+     id="text3">Front view, Duinotech XC3784 lead colours</text>
+  <!-- legs fade out, no outline -->
+  <use
+     href="#leg"
+     fill="url(#legfade)"
+     id="use3" />
+  <g
+     transform="translate(1000,0) scale(-1,1)"
+     id="g4">
+    <use
+       href="#leg"
+       fill="url(#legfade)"
+       id="use4" />
+  </g>
+  <!-- arms (behind torso) -->
+  <use
+     href="#arm"
+     fill="#ece6dd"
+     stroke="#9a9288"
+     stroke-width="2"
+     id="use5" />
+  <g
+     transform="translate(1000,0) scale(-1,1)"
+     id="g6">
+    <use
+       href="#arm"
+       fill="#ece6dd"
+       stroke="#9a9288"
+       stroke-width="2"
+       id="use6" />
+  </g>
+  <!-- neck, head, torso -->
+  <rect
+     x="478"
+     y="140"
+     width="44"
+     height="46"
+     fill="#ece6dd"
+     stroke="#9a9288"
+     stroke-width="2"
+     id="rect6" />
+  <circle
+     cx="500"
+     cy="100"
+     r="48"
+     fill="#ece6dd"
+     stroke="#9a9288"
+     stroke-width="2"
+     id="circle6" />
+  <path
+     d="M 395 190 C 445 175 555 175 605 190 C 625 260 620 330 605 400 C 602 460 620 520 630 585 L 370 585 C 380 520 398 460 395 400 C 380 330 375 260 395 190 Z"
+     fill="#ece6dd"
+     stroke="#9a9288"
+     stroke-width="2"
+     id="path6" />
+  <path
+     d="M 440 207 Q 470 196 496 210 M 560 207 Q 530 196 504 210"
+     fill="none"
+     stroke="#b5ada3"
+     stroke-width="2"
+     id="path7" />
+  <ellipse
+     cx="500"
+     cy="472"
+     rx="5"
+     ry="7"
+     fill="none"
+     stroke="#b5ada3"
+     stroke-width="2"
+     id="ellipse7" />
+  <text
+     x="388"
+     y="166"
+     font-size="13"
+     fill="#777"
+     text-anchor="end"
+     id="text7">patient's right</text>
+  <text
+     x="612"
+     y="166"
+     font-size="13"
+     fill="#777"
+     id="text8">patient's left</text>
+  <!-- lead triangle (drawn under the pads) -->
+  <g
+     stroke="#8a8a8a"
+     stroke-width="1.5"
+     stroke-dasharray="6 5"
+     fill="none"
+     id="g10">
+    <line
+       x1="440"
+       y1="250"
+       x2="560"
+       y2="250"
+       id="line8" />
+    <line
+       x1="440"
+       y1="250"
+       x2="570"
+       y2="530"
+       id="line9" />
+    <line
+       x1="560"
+       y1="250"
+       x2="570"
+       y2="530"
+       stroke-opacity="0.55"
+       id="line10" />
+  </g>
+  <text
+     x="500"
+     y="241"
+     font-size="13"
+     fill="#555"
+     text-anchor="middle"
+     id="text10">Lead I</text>
+  <text
+     x="508"
+     y="392"
+     font-size="13"
+     fill="#555"
+     id="text11">Lead II</text>
+  <text
+     x="582"
+     y="392"
+     font-size="13"
+     fill="#555"
+     id="text12">III (derived)</text>
+  <!-- leads: dark underlay + colour -->
+  <g
+     fill="none"
+     stroke-linecap="round"
+     id="g19">
+    <g
+       stroke="#333"
+       stroke-opacity="0.45"
+       stroke-width="8"
+       id="g15">
+      <line
+         x1="416"
+         y1="250"
+         x2="262"
+         y2="250"
+         id="line12" />
+      <line
+         x1="584"
+         y1="250"
+         x2="738"
+         y2="250"
+         id="line13" />
+      <line
+         x1="406"
+         y1="530"
+         x2="262"
+         y2="530"
+         id="line14" />
+      <line
+         x1="594"
+         y1="530"
+         x2="738"
+         y2="530"
+         id="line15" />
+    </g>
+    <line
+       x1="416"
+       y1="250"
+       x2="262"
+       y2="250"
+       stroke="#d62828"
+       stroke-width="5"
+       id="line16" />
+    <line
+       x1="584"
+       y1="250"
+       x2="738"
+       y2="250"
+       stroke="#2e9e44"
+       stroke-width="5"
+       id="line17" />
+    <line
+       x1="406"
+       y1="530"
+       x2="262"
+       y2="530"
+       stroke="#f2c200"
+       stroke-width="5"
+       id="line18" />
+    <line
+       x1="594"
+       y1="530"
+       x2="738"
+       y2="530"
+       stroke="#2e9e44"
+       stroke-width="5"
+       stroke-dasharray="14 7"
+       id="line19" />
+  </g>
+  <!-- adhesive pads with snap in the lead colour -->
+  <g
+     stroke="#9c9c9c"
+     stroke-width="2"
+     fill="#fafafa"
+     id="g22">
+    <circle
+       cx="440"
+       cy="250"
+       r="24"
+       id="circle19" />
+    <circle
+       cx="560"
+       cy="250"
+       r="24"
+       id="circle20" />
+    <circle
+       cx="430"
+       cy="530"
+       r="24"
+       id="circle21" />
+    <circle
+       cx="570"
+       cy="530"
+       r="24"
+       id="circle22" />
+  </g>
+  <g
+     stroke="#333"
+     stroke-width="1.5"
+     id="g26">
+    <circle
+       cx="440"
+       cy="250"
+       r="9"
+       fill="#d62828"
+       id="circle23" />
+    <circle
+       cx="560"
+       cy="250"
+       r="9"
+       fill="#2e9e44"
+       id="circle24" />
+    <circle
+       cx="430"
+       cy="530"
+       r="9"
+       fill="#f2c200"
+       id="circle25" />
+    <circle
+       cx="570"
+       cy="530"
+       r="9"
+       fill="#2e9e44"
+       id="circle26" />
+  </g>
+  <!-- labels, left -->
+  <g
+     text-anchor="end"
+     fill="#222"
+     id="g33">
+    <text
+       x="252"
+       y="232"
+       font-size="18"
+       font-weight="bold"
+       id="text26">RA  right arm</text>
+    <text
+       x="252"
+       y="270"
+       font-size="13px"
+       id="text27">board A, red cable</text>
+    <text
+       x="252"
+       y="288"
+       font-size="13px"
+       fill="#555555"
+       id="text28" />
+    <text
+       x="252"
+       y="512"
+       font-size="18"
+       font-weight="bold"
+       id="text30">RL  right leg (reference)</text>
+    <text
+       x="252"
+       y="550"
+       font-size="13px"
+       id="text31">board A, yellow cable</text>
+    <text
+       x="252"
+       y="572"
+       font-size="13px"
+       fill="#777777"
+       id="text33">lower right abdomen, near the hip</text>
+  </g>
+  <!-- labels, right -->
+  <g
+     fill="#222"
+     id="g41">
+    <text
+       x="748"
+       y="232"
+       font-size="18"
+       font-weight="bold"
+       id="text34">LA  left arm</text>
+    <text
+       x="748"
+       y="270"
+       font-size="13px"
+       id="text35">board A, green cable</text>
+    <text
+       x="748"
+       y="294.71564"
+       font-size="13px"
+       fill="#777777"
+       id="text37">below the left collarbone</text>
+    <text
+       x="748"
+       y="512"
+       font-size="18"
+       font-weight="bold"
+       id="text38">LL  left leg</text>
+    <text
+       x="748"
+       y="550"
+       font-size="13px"
+       id="text39">board B, green cable</text>
+    <text
+       x="748"
+       y="572"
+       font-size="13px"
+       fill="#777777"
+       id="text41">lower left abdomen, near the hip</text>
+    <text
+       x="748"
+       y="310"
+       font-size="13px"
+       fill="#777777"
+       id="text50"
+       style="white-space:pre;inline-size:180.838;display:inline"
+       transform="translate(-667.41707,-21.398104)"
+       xml:space="preserve"><tspan
+         x="748"
+         y="310"
+         id="tspan1">below the right collarbone</tspan></text>
+  </g>
+  <!-- legend / notes -->
+  <rect
+     x="32.040867"
+     y="772.00293"
+     width="951.20264"
+     height="75.994095"
+     rx="6.071506"
+     fill="#f6f6f4"
+     stroke="#d6d6d0"
+     id="rect41"
+     style="stroke-width:1.0059" />
+  <g
+     font-size="13"
+     fill="#333"
+     id="g47">
+    <circle
+       cx="52"
+       cy="793"
+       r="7"
+       fill="#d62828"
+       stroke="#333"
+       id="circle41" />
+    <text
+       x="66"
+       y="798"
+       id="text42">red = RA</text>
+    <circle
+       cx="150"
+       cy="793"
+       r="7"
+       fill="#2e9e44"
+       stroke="#333"
+       id="circle42" />
+    <text
+       x="164"
+       y="798"
+       id="text43">green = LA</text>
+    <circle
+       cx="262"
+       cy="793"
+       r="7"
+       fill="#f2c200"
+       stroke="#333"
+       id="circle43" />
+    <text
+       x="276"
+       y="798"
+       id="text44">yellow = RL</text>
+    <text
+       x="374"
+       y="798"
+       fill="#555555"
+       id="text45">(Board A cable, as reviewed by Silicon Chip: red right wrist, green left wrist, yellow right leg)</text>
+    <text
+       x="48"
+       y="820"
+       fill="#555555"
+       id="text46">LL is a second green lead taken from board B. Board B's red and yellow leads stay unused.</text>
+    <text
+       x="48"
+       y="838"
+       fill="#555"
+       id="text47">Check your own cable against the colours above before applying pads. Not a medical device.</text>
+  </g>
+  <text
+     xml:space="preserve"
+     style="writing-mode:lr-tb;direction:ltr;fill:none;stroke:#e40000;stroke-width:4"
+     x="248.6256"
+     y="266.96683"
+     id="text48"><tspan
+       sodipodi:role="line"
+       x="248.6256"
+       y="266.96683"
+       id="tspan49"> </tspan></text>
+</svg>
