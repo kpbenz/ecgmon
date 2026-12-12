@@ -29,9 +29,6 @@ fi
 
 echo "lead-off inputs: GPIO23,24 (Lead I board), GPIO5,6 (Lead II board)"
 gpio-bcm2711 set 23,24,5,6 ip pu
-echo "AD8232 SDN: GPIO25 driven high"
-gpio-bcm2711 set 25 op
-gpio-bcm2711 set 25 dh
 
 echo "SPI0 pins: GPIO7-11 -> ALT0"
 gpio-bcm2711 set 7-11 a0
