@@ -275,6 +275,15 @@ to anything that is earthed to the mains.
   touch anything earthed, such as metal cases, taps or radiators.
 * Never use it on anyone with an implanted device, or anyone who is unwell.
 
+### Sensor Board Schematics
+![Sensor Board Schematics}(hardware/ecgmon-wiring.pdf)
+
+### Battery Driven Setup
+![Battery Driven Setup](docs/ecgmon-hw-battery-ops.JPG)
+
+### Sensor Boards Closeup
+![Sensor Closeup](docs/ecgmon-hw-closeup.JPG)
+
 ## Files
 
 ```
