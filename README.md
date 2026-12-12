@@ -276,7 +276,7 @@ to anything that is earthed to the mains.
 * Never use it on anyone with an implanted device, or anyone who is unwell.
 
 ### Sensor Board Schematics
-![Sensor Board Schematics}(hardware/ecgmon-wiring.pdf)
+![Sensor Board Schematics](hardware/ecgmon-wiring.pdf)
 
 ### Battery Driven Setup
 ![Battery Driven Setup](docs/ecgmon-hw-battery-ops.JPG)
